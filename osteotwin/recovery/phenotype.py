@@ -1,0 +1,21 @@
+from __future__ import annotations
+
+PHENOTYPES = ("hematoma", "granulation", "fibrous", "cartilage", "bone")
+PHENOTYPE_COUNT = 5
+HEMATOMA = 0
+GRANULATION = 1
+FIBROUS = 2
+CARTILAGE = 3
+BONE = 4
+
+FATE_BONE = 0
+FATE_CARTILAGE = 1
+FATE_FIBROUS = 2
+FATE_RESORPTION = 3
+
+FATE_TO_PHENOTYPE = {
+    FATE_BONE: BONE,
+    FATE_CARTILAGE: CARTILAGE,
+    FATE_FIBROUS: FIBROUS,
+    FATE_RESORPTION: GRANULATION,
+}

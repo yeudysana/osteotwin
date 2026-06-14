@@ -1,0 +1,12 @@
+lr: 0.001
+planner_lr: 0.0003
+lambda_pde: 0.01
+lambda_bc: 0.1
+epochs: 500
+horizon: 84
+planner_updates: 200000
+cql_alpha: 5.0
+gamma: 0.99
+mech_rate: 0.12
+equal_budget: false
+grad_clip: 0.0

@@ -1,0 +1,30 @@
+name: smoke
+output_dir: runs
+model:
+  latent_dim: 16
+  rounds: 2
+  gru_hidden: 16
+  gru_layers: 1
+  use_pde_loss: true
+  use_twin: true
+  use_safety: true
+  use_cql_conservatism: true
+  use_material_heterogeneity: true
+data:
+  seed: 42
+  mesh_shape: [3, 3, 4]
+  spacing: 4.0
+  num_meshes: 2
+  cohort_size: 6
+  train_split: 4
+  val_split: 1
+  test_split: 1
+  callus_elements: 6
+train:
+  lr: 0.005
+  planner_lr: 0.001
+  epochs: 2
+  horizon: 6
+  planner_updates: 3
+  cql_alpha: 5.0
+  gamma: 0.99

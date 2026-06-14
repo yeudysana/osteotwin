@@ -1,0 +1,12 @@
+name: osteotwin
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - pyyaml>=6.0
+  - pytorch>=2.1
+  - pip
+  - pip:
+      - simple-parsing>=0.1.5

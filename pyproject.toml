@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osteotwin"
+version = "0.1.0"
+description = "Physics-informed surrogate, mechanobiological digital twin, and physics-constrained RL planner for patient-specific orthopaedic trauma"
+requires-python = ">=3.10,<3.14"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "simple-parsing>=0.1.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.3",
+    "black>=24.0",
+    "isort>=5.13",
+    "mypy>=1.8",
+]
+
+[project.scripts]
+osteotwin = "osteotwin.console:main"
+
+[tool.setuptools.packages.find]
+include = ["osteotwin*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["osteotwin"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["osteotwin"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["osteotwin"]
+warn_unused_ignores = false
+warn_return_any = false
+disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+module = ["simple_parsing.*", "yaml.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

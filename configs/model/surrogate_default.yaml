@@ -1,0 +1,9 @@
+latent_dim: 128
+rounds: 6
+gru_hidden: 256
+gru_layers: 2
+use_pde_loss: true
+use_twin: true
+use_safety: true
+use_cql_conservatism: true
+use_material_heterogeneity: true

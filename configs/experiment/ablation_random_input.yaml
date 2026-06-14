@@ -1,0 +1,38 @@
+name: ablation_random_input
+output_dir: runs
+model:
+  latent_dim: 128
+  rounds: 6
+  gru_hidden: 256
+  gru_layers: 2
+  use_pde_loss: true
+  use_twin: true
+  use_safety: true
+  use_cql_conservatism: true
+  use_material_heterogeneity: true
+data:
+  seed: 42
+  mesh_shape:
+  - 8
+  - 8
+  - 12
+  spacing: 4.0
+  num_meshes: 150
+  cohort_size: 518
+  train_split: 350
+  val_split: 60
+  test_split: 108
+  callus_elements: 64
+  random_input: true
+train:
+  lr: 0.001
+  planner_lr: 0.0003
+  lambda_pde: 0.01
+  lambda_bc: 0.1
+  epochs: 500
+  horizon: 84
+  planner_updates: 200000
+  cql_alpha: 5.0
+  gamma: 0.99
+  mech_rate: 0.12
+  grad_clip: 0.0

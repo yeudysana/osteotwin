@@ -1,0 +1,10 @@
+seed: 42
+mesh_shape: [8, 8, 12]
+spacing: 4.0
+num_meshes: 150
+cohort_size: 518
+train_split: 350
+val_split: 60
+test_split: 108
+callus_elements: 64
+random_input: false
